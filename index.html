@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - My Tasks</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Organize your day. Get things done.</p>
+    </header>
+
+    <main>
+<a class="nav-button" href="{{ url_for('dashboard') }}">
+    Go to Dashboard
+</a>
+
+    <p id="current-date"></p>
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>{{ completed }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>{{ pending }}</p>
+            </div>
+        </section>
+
+        <section class="add-task">
+            <h2>Add a New Task</h2>
+
+            <form action="{{ url_for('add_task') }}" method="POST">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="What do you need to do?"
+                    required
+                >
+
+                <select name="category">
+                    <option value="Personal">Personal</option>
+                    <option value="School">School</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="date" name="deadline">
+
+                <button type="submit">Add Task</button>
+
+            </form>
+        </section>
+
+        <section class="task-list">
+            <h2>My Tasks</h2>
+             <input type="text" id="search" placeholder="Search tasks...">
+
+            <select id="category-filter">
+            <option value="All">All Categories</option>
+            <option value="Personal">Personal</option>
+            <option value="School">School</option>
+            <option value="Work">Work</option>
+            <option value="Other">Other</option>
+</select>
+
+
+            {% if tasks %}
+
+                {% for task in tasks %}
+
+                   <div class="task-card" data-category="{{ task.category }}">
+
+                        <div>
+                            <h3 class="{% if task.completed %}completed{% endif %}">
+                                {{ task.title }}
+                            </h3>
+
+                            <p>Category: {{ task.category }}</p>
+                            <p>Deadline: {{ task.deadline or 'No deadline' }}</p>
+                        </div>
+
+                        <div class="task-actions">
+
+                            <a href="{{ url_for('complete_task', task_id=task.id) }}">
+                                {% if task.completed %}
+                                    Undo
+                                {% else %}
+                                    Complete
+                                {% endif %}
+                            </a>
+
+                            <form action="{{ url_for('edit_task', task_id=task.id) }}" method="POST">
+                                <input type="text" name="title" value="{{ task.title }}" required>
+                                <input type="hidden" name="category" value="{{ task.category }}">
+                                <input type="hidden" name="deadline" value="{{ task.deadline }}">
+                                <button type="submit">Edit</button>
+                            </form>
+
+                           <a class="delete-button" href="{{ url_for('delete_task', task_id=task.id) }}">
+                           Delete
+                           </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No tasks yet. Add your first task above!</p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-header">
+    <h1>TaskFlow Dashboard</h1>
+    <p>Your productivity overview.</p>
+</div>
+
+    <main>
+
+        <a class="nav-button" href="{{ url_for('index') }}">
+            Back to Main Page
+        </a>
+
+        <h2>Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>{{ completed }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>{{ pending }}</p>
+            </div>
+
+        </section>
+
+        <section class="task-list">
+
+            <h2>Recent Tasks</h2>
+
+            {% for task in recent_tasks %}
+                <div class="task-card">
+                    <div>
+                        <h3>{{ task.title }}</h3>
+                        <p>{{ task.category }}</p>
+                        <p>
+                            Status:
+                            {% if task.completed %}
+                                Completed
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            {% else %}
+                <p>No recent tasks yet.</p>
+            {% endfor %}
+
+        </section>
+
+        <section class="task-list">
+
+            <h2>Completed Tasks</h2>
+
+            {% for task in completed_tasks %}
+                <div class="task-card">
+                    <div>
+                        <h3 class="completed">{{ task.title }}</h3>
+                        <p>{{ task.category }}</p>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            {% else %}
+                <p>No completed tasks yet.</p>
+            {% endfor %}
+
+        </section>
+
+        <section class="task-list">
+
+            <h2>Pending Tasks</h2>
+
+            {% for task in pending_tasks %}
+                <div class="task-card">
+                    <div>
+                        <h3>{{ task.title }}</h3>
+                        <p>{{ task.category }}</p>
+                        <p>
+                            Deadline: {{ task.deadline or 'No deadline' }}
+                        </p>
+                        <p>Pending</p>
+                    </div>
+                </div>
+            {% else %}
+                <p>No pending tasks!</p>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
